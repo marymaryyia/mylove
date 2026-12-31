@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans-ui: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-midnight: #08111b;
+  --color-pine: #0c1922;
+  --color-ivory: #f8f4ec;
+  --color-parchment: #f0e8d8;
+  --color-ink: #241d17;
+  --color-ink-muted: #66584a;
+  --color-burgundy: #7d1f2a;
+  --color-champagne: #d6b16d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans-ui);
+    background-color: #08111b;
+    color: #f6f1e7;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-display);
+}
+
+.font-ui {
+  font-family: var(--font-sans-ui);
+}
+
+/* Tactile paper grain achieved via subtle repeating radial shading */
+.paper-surface {
+  background-color: #f8f4ec;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.72), transparent 55%),
+    radial-gradient(circle at 82% 88%, rgba(214, 177, 109, 0.14), transparent 50%),
+    linear-gradient(165deg, #fbf8f1 0%, #f3ecde 55%, #ece2cf 100%);
+}
+
+.envelope-linen {
+  background-color: #f3ece0;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    linear-gradient(180deg, #f6f0e4 0%, #ebe1cf 100%);
+}
+
+/* 3D Envelope perspective & flap hinge */
+.envelope-stage {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.envelope-flap.is-open {
+  transform: rotateX(178deg);
+}
+
+.envelope-body-float {
+  animation: envelopeFloat 6.5s ease-in-out infinite;
+}
+
+.envelope-body-float.is-paused {
+  animation: none;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.letter-rise {
+  transition:
+    transform 820ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-letter-line {
+  opacity: 0;
+  animation: fadeInSoft 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes subtleGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.candle-glow {
+  animation: subtleGlow 5s ease-in-out infinite;
+}
+
+@keyframes heartIdleBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.045);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.03);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+.heart-idle {
+  animation: heartIdleBeat 2.4s ease-in-out infinite;
+}
+
+@keyframes heartTremble {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-1.5px, 1px) rotate(-1.6deg);
+  }
+  40% {
+    transform: translate(1.5px, -1px) rotate(1.6deg);
+  }
+  60% {
+    transform: translate(-1px, -1.5px) rotate(-1.2deg);
+  }
+  80% {
+    transform: translate(1px, 1.5px) rotate(1.2deg);
+  }
+}
+
+.heart-tremble {
+  animation: heartTremble 120ms linear infinite;
+}
+
+@keyframes burstRing {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.85);
+    opacity: 0;
+  }
+}
+
+.heart-burst-ring {
+  animation: burstRing 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes unlockFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-unlock-in {
+  animation: unlockFadeIn 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom subtle scrollbars for letter & manager panel */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(102, 88, 74, 0.25);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .envelope-body-float,
+  .candle-glow,
+  .animate-letter-line,
+  .heart-idle,
+  .heart-tremble,
+  .heart-burst-ring,
+  .animate-unlock-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .envelope-flap,
+  .letter-rise {
+    transition-duration: 1ms !important;
+  }
+}

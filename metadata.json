@@ -1,0 +1,6 @@
+{
+  "name": "Sheni Mari — New Year Letter",
+  "description": "An interactive New Year love letter with falling snow, a glowing heart lock, and a photo carousel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
